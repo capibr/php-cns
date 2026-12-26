@@ -79,8 +79,8 @@ describe(Cns::class, function () {
             expect((new Cns($first . '00000000000000'))->validate()->reason)->toBe(ReasonCode::InvalidFormat);
         }
         expect((new Cns('100000000060019'))->validate()->reason)->toBe(ReasonCode::BadCheckDigit);
-        expect((new Cns('100000000000107'))->validate()->reason)->toBe(ReasonCode::BadCheckDigit); // suffix 001 where 000 is due
-        expect((new Cns('100000000060008'))->validate()->reason)->toBe(ReasonCode::BadCheckDigit); // suffix 000 where 001 is due
+        expect((new Cns('100000000000107'))->validate()->reason)->toBe(ReasonCode::BadCheckDigit); // sufixo 001 onde cabe 000
+        expect((new Cns('100000000060008'))->validate()->reason)->toBe(ReasonCode::BadCheckDigit); // sufixo 000 onde cabe 001
         expect((new Cns('100000000080001'))->validate()->reason)->toBe(ReasonCode::BadCheckDigit);
         expect((new Cns('200000000000004'))->validate()->reason)->toBe(ReasonCode::BadCheckDigit);
         expect((new Cns('700000000000004'))->validate()->reason)->toBe(ReasonCode::BadCheckDigit);
@@ -101,7 +101,7 @@ describe(Cns::class, function () {
             ->and($meta?->uf)->toBeNull()
             ->and($meta?->brand)->toBeNull()
             ->and($meta?->keyType)->toBeNull()
-            ->and($meta?->isMatriz)->toBeNull()
+            ->and($meta?->isHeadOffice)->toBeNull()
             ->and($meta?->isAlphanumeric)->toBeNull()
             ->and($meta?->pattern)->toBeNull();
 
@@ -159,8 +159,8 @@ describe(Cns::class, function () {
     });
 
     it('answers a 1 MB input in linear time, without backtracking', function () {
-        // Guards against a regular expression that backtracks: the run would take minutes
-        // or end in a PCRE backtrack-limit error.
+        // Protege contra uma expressão regular com backtracking: a execução levaria minutos
+        // ou terminaria num erro de limite de backtracking do PCRE.
         $mb = 1024 * 1024;
         foreach ([str_repeat('1', $mb), str_repeat('a', $mb), str_repeat('1 ', $mb / 2), str_repeat("\xff", $mb)] as $value) {
             $cns = (new Cns($value))->denyList(['0'])->allowList(['1']);

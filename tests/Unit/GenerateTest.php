@@ -6,9 +6,9 @@ use Capibr\Cns\Cns;
 use Capibr\Core\Support\Random;
 
 /**
- * Makes Random::randomInt() return the digits of $digits in order (the first one answers
- * randomInt(7, 9), the rest randomInt(0, 9)), then fall back to random_int().
- * Returns the list of [min, max] ranges it was asked for.
+ * Faz Random::randomInt() devolver os dígitos de $digits em ordem (o primeiro responde
+ * a randomInt(7, 9) e os demais a randomInt(0, 9)) e depois voltar a random_int().
+ * Devolve a lista dos intervalos [min, max] pedidos.
  *
  * @return ArrayObject<int, array{int, int}>
  */
@@ -80,7 +80,7 @@ describe('Cns::generate()', function () {
     });
 
     it('draws again when no single digit closes the sum', function () {
-        // 70000000000003 needs a last digit of 10, so a second head is drawn.
+        // 70000000000003 pede um último dígito 10, então uma segunda cabeça é sorteada.
         $calls = cnsDraw('70000000000003' . '70000000000000');
 
         expect(Cns::generate())->toBe('700000000000005')
